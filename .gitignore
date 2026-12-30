@@ -1,0 +1,13 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+**/target/
+/data/*
+!/data/README.md
+!/data/SHA256SUMS
+!/data/CSV_SHA256SUMS
+!/data/daily_lossless.py
+*.adsc
+*.log
+*.pt

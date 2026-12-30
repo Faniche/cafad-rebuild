@@ -1,0 +1,11 @@
+{
+  "selection_seeds": [42],
+  "stages": [
+    {"name": "window", "alternatives": [{"width": 16}, {"width": 8}, {"width": 64}]},
+    {"name": "learning_rate", "alternatives": [{"lr": 0.0001}, {"lr": 0.00005}, {"lr": 0.0004}]},
+    {"name": "dropout", "alternatives": [{"dropout": 0.175}, {"dropout": 0.1}, {"dropout": 0.325}]},
+    {"name": "point_weight", "alternatives": [{"point": 1.0}, {"point": 0.25}, {"point": 2.0}]},
+    {"name": "patch_size", "alternatives": [{"patch": 8}, {"patch": 4}, {"patch": 32}]}
+  ],
+  "components": ["no-density", "no-pool", "no-history", "no-local", "no-motion"]
+}

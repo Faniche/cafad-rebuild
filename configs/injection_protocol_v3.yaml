@@ -1,0 +1,79 @@
+# CAFAD 统一 v3 注入协议，预处理、航班划分和专家分组由上游产物决定。
+# 训练/验证按已分配片段注入，测试按选中的完整航班注入。单点只修改一条观测。
+schema_version: 3
+event_length_points: [15, 30]
+context_points_each_side: 5
+# 仅用于训练／验证的已选片段。测试仍按整航班生成一个事件。
+segment_events:
+  count: 1
+  type_mode: same
+
+# 默认启用前五类并重新归一化；显式指定时可用最后一类复现实验。
+event_type_probabilities:
+  gaussian_point: 0.10
+  reported_fixed_offset: 0.15
+  reported_progressive_drift: 0.15
+  reported_local_perturbation: 0.25
+  true_local_maneuver: 0.20
+  motion_transfer: 0.15
+
+gaussian_point:
+  speed_probability: 0.50
+  speed_std_fraction: 0.005
+  speed_std_floor_mps: 0.50
+  speed_std_cap_mps: 50.0
+  altitude_std_fraction: 0.005
+  altitude_std_floor_m: 1.0
+  altitude_std_cap_m: 50.0
+
+# 只在训练分区原位替换约一半高斯事件，验证与测试保留上述高斯规则。
+training_point_impulses:
+  fraction: 0.50
+  levels:
+    heading_deg: [45.0, 90.0, 150.0]
+    lateral_position_m: [50.0, 250.0, 1000.0]
+    geometric_altitude_m: [30.0, 150.0, 500.0]
+    barometric_altitude_m: [30.0, 150.0, 500.0]
+
+reported_fixed_offset:
+  field_probabilities:
+    lateral_position: 0.40
+    altitude: 0.30
+    speed: 0.30
+  lateral_offset_m_range: [300.0, 1300.0]
+  altitude_offset_m_range: [60.0, 350.0]
+  speed_offset_mps_range: [5.0, 30.0]
+
+reported_progressive_drift:
+  field_probabilities:
+    altitude: 0.50
+    speed: 0.50
+  altitude_step_m_range: [2.0, 10.0]
+  speed_step_mps_range: [0.2, 1.0]
+
+reported_local_perturbation:
+  field_probabilities:
+    speed: 0.30
+    lateral_position: 0.40
+    altitude: 0.30
+  speed_factor_range: [0.80, 1.25]
+  lateral_offset_m_range: [300.0, 1300.0]
+  altitude_amplitude_m_range: [60.0, 350.0]
+  smoothing_points: 4
+
+true_local_maneuver:
+  # 横向位置沿用旧生成方式，在原计划位置扰动并重算地速和航向。
+  # 高度机动继续限制候选窗口的采样间隔和反推地速。
+  physical_limits:
+    fields: [altitude]
+    max_ground_speed_mps: 300
+    min_step_seconds: 1
+  field_probabilities:
+    lateral_position: 0.70
+    altitude: 0.30
+  lateral_offset_m_range: [300.0, 1300.0]
+  altitude_amplitude_m_range: [60.0, 350.0]
+  smoothing_points: 4
+
+motion_transfer:
+  scale_range: [0.75, 1.25]

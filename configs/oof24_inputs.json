@@ -1,0 +1,14 @@
+{
+  "m21": "data/4_inject/adsbrawdata_0521_repair_labels_first_ms/observed-high3-21/manifest.json",
+  "m22": "data/4_inject/adsbrawdata_0522_repair_labels_first_ms/observed-high3-22/manifest.json",
+  "m23": "data/4_inject/adsbrawdata_0523_repair_labels_first_ms/observed-high3-23/manifest.json",
+  "m24": "data/4_inject/adsbrawdata_0524_repair_labels_first_ms/observed-high3-24/manifest.json",
+  "m25": "data/4_inject/adsbrawdata_0525_repair_labels_first_ms/observed-high3-25/manifest.json",
+  "m26": "data/4_inject/adsbrawdata_0526_repair_labels_first_ms/observed-high3-26/manifest.json",
+  "m27": "data/4_inject/adsbrawdata_0527_repair_labels_first_ms/observed-high3-27/manifest.json",
+  "split142": "data/4_inject/adsbrawdata_0521_repair_labels_first_ms/observed-resplit23-s142/manifest.json",
+  "split242": "data/4_inject/adsbrawdata_0521_repair_labels_first_ms/observed-resplit23-s242/manifest.json",
+  "split342": "data/4_inject/adsbrawdata_0521_repair_labels_first_ms/observed-resplit23-s342/manifest.json",
+  "split442": "data/4_inject/adsbrawdata_0521_repair_labels_first_ms/observed-resplit23-s442/manifest.json",
+  "icao": "data/4_inject/adsbrawdata_0521_repair_labels_first_ms/observed-icao-review22/manifest.json"
+}

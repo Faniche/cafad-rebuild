@@ -1,0 +1,60 @@
+{
+  "inputs": {
+    "data/2_segment/adsbrawdata_0521_repair_labels_first_ms/1#20261216_150228#42/manifest.json": "9998c65d6ae51bfe150485dfcaa44cad813d8d187951882b280ca9295d9930d5",
+    "data/3_group/adsbrawdata_0521_repair_labels_first_ms/1#20261221_091819#42/manifest.json": "d0ab0b7abfae2d91b3583b0bfc1f35141c860533bb5999c8978bb5fcc4abbdf6",
+    "data/4_inject/adsbrawdata_0521_repair_labels_first_ms/observed-high3-21/manifest.json": "f59c4136f9a665061489776d2f5e026d7e4191b4e07d85aded64c7789e1c3739"
+  },
+  "options": {
+    "ablation": "none",
+    "adaptive_first_batch": 4096,
+    "altitude_input_policy": "causal_double_zero_v1",
+    "batch_size": 256,
+    "bidirectional_groups": [
+      "h2_t0_x21_y10",
+      "h2_t1_x21_y10",
+      "h2_t2_x21_y10"
+    ],
+    "bidirectional_height_bands": [
+      2
+    ],
+    "bidirectional_points": false,
+    "branch_heads": 8,
+    "branch_layers": 6,
+    "classification_weight": 1.0,
+    "d_model": 256,
+    "dropout": 0.25,
+    "duckdb_memory_gb": 40,
+    "epochs": 64,
+    "focal_gamma": 0.0,
+    "grad_clip": 1.0,
+    "group_heads": 4,
+    "group_layers": 1,
+    "hard_negative_weight": 0.0,
+    "learning_rate": 0.0002,
+    "memory_slots": 8,
+    "method": "segment-decoder",
+    "micro_batch_size": 256,
+    "min_delta": 0.0001,
+    "normal_rank_weight": 0.0,
+    "overlap_points": true,
+    "pair_margin": 1.0,
+    "pair_weight": 0.0,
+    "patch_size": 16,
+    "patience": 3,
+    "point_architecture": "parallel",
+    "point_loss_weight": 0.5,
+    "pool_heads": 4,
+    "precision": "bf16",
+    "ref_limit": 16,
+    "screen_artifact_policy": "keep",
+    "segment_evidence": true,
+    "spike_loss_weight": 0.0,
+    "v2_stride": 4,
+    "v2_width": 32,
+    "weight_decay": 0.001,
+    "window_classifier": true,
+    "window_fusion": false
+  },
+  "seed": 42,
+  "train_sha256": "7d9abd8236098d6d03c06efc7507390c1de392a892934e6a7800d31d63619e8a"
+}
